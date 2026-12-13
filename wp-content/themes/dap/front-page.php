@@ -33,6 +33,7 @@ $dap_foto   = DAP_URI . '/assets/img/foto/';
 		<a class="link-arrow" href="<?php echo esc_url( get_post_type_archive_link( 'reference' ) ); ?>"><?php esc_html_e( 'Všechny reference', 'dap' ); ?><?php echo dap_icon( 'arrow-right' ); // phpcs:ignore ?></a>
 	</div>
 
+	<div class="wrap">
 	<div class="refs__viewport" data-slider>
 		<ul class="refs__track" data-slider-track>
 			<?php foreach ( $dap_slides as $i => $s ) : ?>
@@ -54,14 +55,15 @@ $dap_foto   = DAP_URI . '/assets/img/foto/';
 			<?php endforeach; ?>
 		</ul>
 	</div>
+	</div>
 
 	<div class="wrap refs__controls">
+		<div class="refs__bars" data-slider-bars></div>
 		<div class="refs__nav">
+			<span class="refs__hint"><?php echo dap_icon( 'swipe' ); // phpcs:ignore ?><?php esc_html_e( 'Posuňte nebo klikněte na fotku', 'dap' ); ?></span>
 			<button type="button" class="round-btn" data-slider-prev aria-label="<?php esc_attr_e( 'Předchozí fotka', 'dap' ); ?>"><?php echo dap_icon( 'arrow-left' ); // phpcs:ignore ?></button>
-			<div class="refs__bars" data-slider-bars></div>
 			<button type="button" class="round-btn" data-slider-next aria-label="<?php esc_attr_e( 'Další fotka', 'dap' ); ?>"><?php echo dap_icon( 'arrow-right' ); // phpcs:ignore ?></button>
 		</div>
-		<span class="refs__hint"><?php echo dap_icon( 'swipe' ); // phpcs:ignore ?><?php esc_html_e( 'Posuňte nebo klikněte na fotku', 'dap' ); ?></span>
 	</div>
 
 	<?php // Data pro detail v okně (bez JS vede karta na stránku reference). ?>

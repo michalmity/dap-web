@@ -44,8 +44,8 @@
 		return;
 	}
 
-	// Kopie karet před i za originály, aby byla aktivní karta vždy uprostřed
-	// a po stranách byly vidět sousední. Kopie jsou pro čtečky a Tab neviditelné, myší se na ně klikat dá.
+	// Kopie karet před i za originály, aby posuvník šel plynule dokola.
+	// Kopie jsou pro čtečky a Tab neviditelné, myší se na ně klikat dá.
 	function cloneSlide( li ) {
 		var c = li.cloneNode( true );
 		c.setAttribute( 'aria-hidden', 'true' );
@@ -80,15 +80,11 @@
 	} );
 
 	function render( instant ) {
-		var card = all[ pos ];
-		var x = viewport.clientWidth / 2 - ( card.offsetLeft + card.offsetWidth / 2 );
+		var x = -all[ pos ].offsetLeft; // aktivní fotka zarovnaná k levému okraji bloku
 		if ( instant ) {
 			track.classList.add( 'no-anim' );
 		}
 		track.style.transform = 'translateX(' + Math.round( x ) + 'px)';
-		all.forEach( function ( li, k ) {
-			li.classList.toggle( 'is-active', k === pos );
-		} );
 		bars.forEach( function ( b, k ) {
 			b.setAttribute( 'aria-current', k === current() ? 'true' : 'false' );
 		} );
@@ -178,13 +174,6 @@
 		}
 		if ( dragged ) {
 			e.preventDefault();
-			return;
-		}
-		var li = card.closest( '.refs__slide' );
-		var k = all.indexOf( li );
-		if ( k !== pos ) {
-			e.preventDefault();
-			go( k - pos ); // boční fotka se nejdřív posune doprostřed
 			return;
 		}
 		var r = data[ +card.getAttribute( 'data-ref-index' ) ];
