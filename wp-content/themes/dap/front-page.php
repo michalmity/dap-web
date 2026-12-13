@@ -11,7 +11,7 @@ $dap_slides = dap_reference_slides();
 $dap_foto   = DAP_URI . '/assets/img/foto/';
 ?>
 
-<section class="hero">
+<section class="hero" style="--hero-img: url('<?php echo esc_url( $dap_foto . 'praha-tramvaj.jpg' ); ?>')">
 	<img class="hero__img" src="<?php echo esc_url( $dap_foto . 'praha-tramvaj.jpg' ); ?>" alt="<?php esc_attr_e( 'Pražská ulice s tramvajovou tratí v dlažbě', 'dap' ); ?>" fetchpriority="high">
 	<div class="wrap hero__inner">
 		<div class="hero__panel">

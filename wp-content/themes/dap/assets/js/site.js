@@ -80,11 +80,12 @@
 	} );
 
 	function render( instant ) {
-		var x = -all[ pos ].offsetLeft; // aktivní fotka zarovnaná k levému okraji bloku
+		// Aktivní fotka zarovnaná k levému okraji bloku (přesně, i se zlomky pixelu).
+		var x = -( all[ pos ].getBoundingClientRect().left - track.getBoundingClientRect().left );
 		if ( instant ) {
 			track.classList.add( 'no-anim' );
 		}
-		track.style.transform = 'translateX(' + Math.round( x ) + 'px)';
+		track.style.transform = 'translateX(' + x.toFixed( 2 ) + 'px)';
 		bars.forEach( function ( b, k ) {
 			b.setAttribute( 'aria-current', k === current() ? 'true' : 'false' );
 		} );
