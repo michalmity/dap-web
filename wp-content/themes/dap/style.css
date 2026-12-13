@@ -1,0 +1,13 @@
+/*
+Theme Name: DAP
+Theme URI: https://www.dap.cz
+Author: DAP a.s.
+Description: Vlastní lehká šablona pro DAP a.s. – Dlaždičské a asfaltérské práce. Bez page builderu, písmo Barlow je přímo v šabloně (žádné Google Fonts).
+Version: 0.1.0
+Requires at least: 6.5
+Requires PHP: 8.1
+License: Proprietary
+Text Domain: dap
+*/
+
+/* Styly jsou v assets/css/main.css. */

@@ -1,0 +1,432 @@
+/* ==========================================================================
+   DAP – hlavní styly
+   Podle návrhu „DAP – návrh webu“ (Úvod – počítač 1440 px, Mobil 390 px).
+   ========================================================================== */
+
+/* Písmo Barlow (OFL), podmnožina latin + latin-ext */
+@font-face { font-family: "Barlow"; font-style: normal; font-weight: 400; font-display: swap; src: url("../fonts/barlow-400.woff2") format("woff2"); }
+@font-face { font-family: "Barlow"; font-style: normal; font-weight: 500; font-display: swap; src: url("../fonts/barlow-500.woff2") format("woff2"); }
+@font-face { font-family: "Barlow"; font-style: normal; font-weight: 700; font-display: swap; src: url("../fonts/barlow-700.woff2") format("woff2"); }
+@font-face { font-family: "Barlow"; font-style: normal; font-weight: 800; font-display: swap; src: url("../fonts/barlow-800.woff2") format("woff2"); }
+@font-face { font-family: "Barlow"; font-style: normal; font-weight: 900; font-display: swap; src: url("../fonts/barlow-900.woff2") format("woff2"); }
+
+:root {
+	--red: #D7192B;
+	--navy: #1F2C6E;
+	--dark: #121A45;
+	--stone: #F4F2EC;
+	--line: #E6E1D6;
+	--line-strong: #CFCAC0;
+	--ink: #1A1D2B;
+	--text: #3C4150;
+	--muted: #5A5F6E;
+	--hint: #8C877C;
+	--logo-grey: #DCE0E9;
+
+	--font: "Barlow", system-ui, -apple-system, "Segoe UI", sans-serif;
+	--wrap: 1200px;
+	--gutter: 32px;
+	--radius: 4px;
+	--radius-btn: 6px;
+	--section: 104px;
+}
+
+@media (max-width: 760px) {
+	:root { --gutter: 24px; --section: 56px; }
+}
+
+/* --- Základ ------------------------------------------------------------- */
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+body {
+	margin: 0;
+	background: #fff;
+	color: var(--ink);
+	font-family: var(--font);
+	font-size: 17px;
+	line-height: 1.55;
+	-webkit-font-smoothing: antialiased;
+}
+@media (max-width: 760px) { body { font-size: 16px; } }
+img { max-width: 100%; height: auto; display: block; }
+a { color: var(--navy); }
+a:hover { color: var(--red); }
+:focus-visible { outline: 3px solid var(--red); outline-offset: 3px; }
+p { margin: 0; }
+ul { margin: 0; padding: 0; list-style: none; }
+
+.wrap { max-width: var(--wrap); margin: 0 auto; padding: 0 var(--gutter); }
+.dap-icon { flex: none; }
+
+.skip-link {
+	position: absolute; left: 16px; top: -100px; z-index: 100;
+	padding: 10px 16px; background: var(--navy); color: #fff; border-radius: var(--radius-btn);
+}
+.skip-link:focus { top: 16px; color: #fff; }
+
+/* --- Typografie --------------------------------------------------------- */
+.eyebrow {
+	font-size: 14px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; color: var(--red);
+}
+.h2 {
+	margin: 0; font-weight: 800; font-size: 44px; line-height: 1.05; color: var(--navy);
+}
+@media (max-width: 760px) {
+	.eyebrow { font-size: 12px; }
+	.h2 { font-size: 30px; line-height: 1.1; }
+}
+
+.link-arrow {
+	display: inline-flex; align-items: center; gap: 8px; font-weight: 700; color: var(--navy);
+}
+.link-arrow .dap-icon { transition: transform .2s ease; }
+.link-arrow:hover .dap-icon { transform: translateX(3px); }
+
+.icon-line { display: flex; gap: 12px; align-items: flex-start; }
+.icon-line .dap-icon { color: var(--red); margin-top: 3px; }
+
+/* --- Tlačítka ----------------------------------------------------------- */
+.btn {
+	display: inline-flex; align-items: center; gap: 10px;
+	padding: 14px 22px; border-radius: var(--radius-btn); border: 2px solid transparent;
+	font-weight: 700; text-decoration: none; line-height: 1.2;
+	transition: background-color .2s ease, border-color .2s ease, color .2s ease;
+}
+.btn--navy { background: var(--navy); color: #fff; }
+.btn--navy:hover { background: var(--dark); color: #fff; }
+.btn--red { background: var(--red); color: #fff; }
+.btn--red:hover { background: #B3121F; color: #fff; }
+.btn--outline { border-color: var(--navy); color: var(--navy); }
+.btn--outline:hover { background: var(--navy); color: #fff; }
+.btn--lg { padding: 16px 26px; }
+.btn-row { display: flex; flex-wrap: wrap; gap: 12px; padding-top: 8px; }
+
+.round-btn {
+	width: 44px; height: 44px; border-radius: 50%;
+	border: 1px solid var(--line-strong); background: #fff; color: var(--navy);
+	display: inline-flex; align-items: center; justify-content: center; cursor: pointer;
+	transition: border-color .2s ease;
+}
+.round-btn:hover { border-color: var(--navy); }
+
+/* ==========================================================================
+   Logo – 3D kostka (template-parts/logo-cube.php + assets/js/logo-cube.js)
+   Kostka 150 px se zmenší na --s px. Výchozí stav = izometrická kostka,
+   JS při najetí mění transformace .dap-logo__cube, .is-left a .is-right.
+   ========================================================================== */
+.dap-logo {
+	--s: 29;                                   /* velikost stěny kostky v px */
+	position: relative; display: block; flex: none;
+	width: 280px; height: 56px;
+	color: var(--navy); text-decoration: none;
+}
+.dap-logo:hover { color: var(--navy); }
+.dap-logo__stage {
+	position: absolute;
+	left: calc(.87px * var(--s) - 75px);
+	top: calc(50% - 75px);
+	width: 150px; height: 150px;
+	transform: scale(calc(var(--s) / 150));
+	perspective: 2400px;
+	pointer-events: none;
+}
+.dap-logo__cube {
+	position: absolute; inset: 0;
+	transform-style: preserve-3d;
+	transform: rotateX(-35.26deg) rotateY(-45deg);
+	will-change: transform;
+}
+.dap-logo__face {
+	position: absolute; left: 0; top: 0; width: 150px; height: 150px;
+	backface-visibility: hidden; -webkit-backface-visibility: hidden;
+}
+.dap-logo__face svg { display: block; width: 150px; height: 150px; }
+.dap-logo__face.is-front  { background: var(--logo-grey); transform: translateZ(75px); }
+.dap-logo__face.is-back   { background: var(--logo-grey); transform: translateZ(-75px) rotateX(180deg); }
+.dap-logo__face.is-right  { background: var(--navy); left: 150px; transform-origin: 0 50%; transform: translateZ(75px) rotateY(90deg); }
+.dap-logo__face.is-left   { background: var(--red); left: -150px; transform-origin: 100% 50%; transform: translateZ(75px) rotateY(-90deg); }
+.dap-logo__face.is-top    { background: var(--red); top: -150px; transform-origin: 50% 100%; transform: translateZ(75px) rotateX(90deg); }
+.dap-logo__face.is-bottom { background: var(--red); top: 150px; transform-origin: 50% 0; transform: translateZ(75px) rotateX(-90deg); }
+.dap-logo__face.is-front path, .dap-logo__face.is-back path { fill: var(--navy); }
+.dap-logo__face path { fill: #fff; }
+
+.dap-logo__text {
+	position: absolute; top: 50%; transform: translateY(-50%);
+	left: calc(1.73px * var(--s) + 12px);
+	display: flex; flex-direction: column; line-height: 1.1;
+}
+.dap-logo__name { font-weight: 900; font-size: 24px; letter-spacing: .5px; }
+.dap-logo__claim { font-size: 12px; color: var(--muted); }
+
+@media (max-width: 760px) {
+	.dap-logo { --s: 23; width: 130px; height: 48px; }
+	.dap-logo__text { left: calc(1.73px * var(--s) + 10px); }
+	.dap-logo__name { font-size: 22px; }
+	.dap-logo__claim { display: none; }
+}
+
+/* --- Hlavička ----------------------------------------------------------- */
+.site-header { position: relative; z-index: 20; background: #fff; border-bottom: 1px solid var(--line); }
+.site-header__inner {
+	display: flex; align-items: center; justify-content: space-between; gap: 16px;
+	padding-top: 16px; padding-bottom: 16px;
+}
+.site-nav { display: flex; align-items: center; gap: 28px; font-size: 16px; font-weight: 500; }
+.dap-menu { display: flex; flex-wrap: wrap; gap: 28px; }
+.dap-menu a { color: var(--ink); text-decoration: none; }
+.dap-menu a:hover, .dap-menu .current-menu-item > a { color: var(--red); }
+.site-nav__contact { padding: 11px 20px; }
+
+.site-header__call, .site-header__toggle { display: none; }
+
+@media (max-width: 960px) {
+	.site-header__inner { padding-top: 12px; padding-bottom: 12px; padding-left: 16px; padding-right: 16px; gap: 8px; }
+	.site-header__call, .site-header__toggle {
+		display: inline-flex; align-items: center; justify-content: center;
+		width: 44px; height: 44px; border-radius: var(--radius-btn); cursor: pointer;
+	}
+	.site-header__call { margin-left: auto; background: var(--red); color: #fff; }
+	.site-header__call:hover { color: #fff; background: #B3121F; }
+	.site-header__toggle { border: 1px solid var(--line-strong); background: #fff; color: var(--navy); }
+
+	.site-nav {
+		position: absolute; left: 0; right: 0; top: 100%;
+		flex-direction: column; align-items: stretch; gap: 0;
+		padding: 8px var(--gutter) 24px; background: #fff; border-bottom: 1px solid var(--line);
+		box-shadow: 0 16px 24px -16px rgba(18, 26, 69, .25);
+		font-size: 20px; font-weight: 700;
+	}
+	.site-nav:not(.is-open) { display: none; }
+	.dap-menu { flex-direction: column; gap: 0; }
+	.dap-menu a { display: block; padding: 14px 0; border-bottom: 1px solid var(--line); }
+	.site-nav__contact { margin-top: 20px; justify-content: center; }
+}
+
+/* --- Hero --------------------------------------------------------------- */
+.hero { position: relative; min-height: 640px; background: var(--navy); overflow: hidden; }
+.hero__img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 45%; }
+.hero__inner { position: relative; display: flex; padding-top: 96px; padding-bottom: 96px; }
+.hero__panel {
+	max-width: 560px; background: #fff; padding: 48px; border-radius: var(--radius);
+	display: flex; flex-direction: column; gap: 20px;
+}
+.hero__title { margin: 0; font-weight: 800; font-size: 58px; line-height: 1.02; color: var(--navy); }
+.hero__lead { font-size: 18px; color: var(--text); }
+
+@media (max-width: 760px) {
+	.hero { min-height: 0; background: #fff; }
+	.hero__img { position: static; height: 300px; }
+	.hero__inner { padding: 0 16px; margin-top: -56px; }
+	.hero__panel { padding: 28px 24px 8px; gap: 14px; }
+	.hero__title { font-size: 36px; line-height: 1.04; }
+	.hero__lead { font-size: 16px; }
+	.btn-row { gap: 10px; padding-top: 6px; }
+	.btn-row .btn { padding: 12px 18px; }
+}
+
+/* --- Reference: posuvník ----------------------------------------------- */
+.refs { padding: var(--section) 0 96px; }
+.section-head {
+	display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 16px;
+	padding-bottom: 40px;
+}
+.refs__viewport {
+	overflow: hidden; touch-action: pan-y; cursor: grab;
+	padding-left: max(var(--gutter), calc((100% - var(--wrap)) / 2 + var(--gutter)));
+}
+.refs__viewport.is-dragging { cursor: grabbing; }
+.refs__track {
+	--card-w: 520px; --card-h: 380px; --gap: 16px;
+	display: flex; gap: var(--gap); width: max-content;
+	transition: transform .8s cubic-bezier(.2, .7, .2, 1);
+}
+.refs__slide { flex: none; width: var(--card-w); height: var(--card-h); }
+
+.ref-card {
+	position: relative; display: block; width: 100%; height: 100%;
+	border-radius: var(--radius); overflow: hidden; background: var(--line);
+	color: #fff; text-decoration: none; -webkit-user-drag: none; user-select: none;
+}
+.ref-card:hover { color: #fff; }
+.ref-card img { width: 100%; height: 100%; object-fit: cover; transition: transform .8s ease; }
+.ref-card:hover img { transform: scale(1.04); }
+.ref-card__plus {
+	position: absolute; right: 16px; bottom: 16px; width: 36px; height: 36px; border-radius: 50%;
+	background: rgba(255, 255, 255, .88); color: var(--navy);
+	display: flex; align-items: center; justify-content: center; transition: opacity .3s ease;
+}
+.ref-card__overlay {
+	position: absolute; inset: 0; padding: 32px;
+	display: flex; flex-direction: column; justify-content: flex-end; align-items: flex-start; gap: 6px;
+	-webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px);
+	opacity: 0; transition: opacity .4s ease;
+}
+.ref-card--blue .ref-card__overlay { background: linear-gradient(180deg, rgba(31,44,110,.10) 0%, rgba(31,44,110,.55) 55%, rgba(31,44,110,.88) 100%); }
+.ref-card--red  .ref-card__overlay { background: linear-gradient(180deg, rgba(215,25,43,.10) 0%, rgba(215,25,43,.55) 55%, rgba(215,25,43,.88) 100%); }
+.ref-card:hover .ref-card__overlay, .ref-card:focus-visible .ref-card__overlay { opacity: 1; }
+.ref-card:hover .ref-card__plus, .ref-card:focus-visible .ref-card__plus { opacity: 0; }
+.ref-card__cat { font-size: 13px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; opacity: .9; }
+.ref-card__title { font-weight: 900; font-size: 28px; line-height: 1.1; }
+.ref-card__more { display: inline-flex; align-items: center; gap: 6px; font-size: 15px; opacity: .9; }
+
+.refs__controls {
+	display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px;
+	padding-top: 24px;
+}
+.refs__bars { display: flex; align-items: center; }
+.refs__bar { padding: 20px 4px; border: 0; background: none; cursor: pointer; }
+.refs__bar span { display: block; width: 40px; height: 3px; border-radius: 2px; background: var(--line); transition: background-color .3s ease; }
+.refs__bar[aria-current="true"] span { background: var(--navy); }
+.refs__nav { display: flex; align-items: center; gap: 16px; }
+.refs__hint { display: inline-flex; align-items: center; gap: 8px; font-size: 14px; color: var(--hint); }
+
+@media (max-width: 760px) {
+	.refs { padding-bottom: 48px; }
+	.section-head { padding-bottom: 24px; }
+	.refs__track { --card-w: min(300px, 78vw); --card-h: calc(var(--card-w) * .75); --gap: 12px; transition-duration: .6s; }
+	.refs__controls { padding-top: 8px; }
+	.refs__bar { padding: 20px 3px; }
+	.refs__bar span { width: 28px; }
+	.refs__nav .round-btn { display: none; }
+	.refs__hint { font-size: 13px; }
+	/* Na dotyku se overlay neukazuje (není hover); detail se otevře klepnutím. */
+	.ref-card__plus { right: 12px; bottom: 12px; width: 32px; height: 32px; }
+}
+
+/* --- Reference: detail v okně ------------------------------------------ */
+.ref-dialog {
+	width: min(1040px, calc(100% - 48px)); max-width: none; max-height: calc(100% - 48px);
+	padding: 0; border: 0; border-radius: var(--radius); overflow: auto; background: #fff;
+}
+.ref-dialog::backdrop { background: rgba(18, 26, 69, .72); -webkit-backdrop-filter: blur(4px); backdrop-filter: blur(4px); }
+.ref-dialog__box { position: relative; display: flex; flex-wrap: wrap; }
+.ref-dialog__img { flex: 1 1 520px; min-width: 0; aspect-ratio: 4 / 3; object-fit: cover; }
+.ref-dialog__body { flex: 1 1 300px; padding: 40px; display: flex; flex-direction: column; gap: 12px; }
+.ref-dialog__title { margin: 0; font-weight: 800; font-size: 30px; line-height: 1.1; color: var(--navy); }
+.ref-dialog__place { color: var(--muted); }
+.ref-dialog__text { color: var(--text); }
+.ref-dialog__link { margin-top: auto; padding-top: 12px; }
+.ref-dialog__close {
+	position: absolute; top: 14px; right: 14px; width: 44px; height: 44px; border-radius: 50%;
+	border: 0; background: rgba(255, 255, 255, .92); color: var(--navy);
+	display: flex; align-items: center; justify-content: center; cursor: pointer;
+}
+@media (max-width: 760px) {
+	.ref-dialog { width: calc(100% - 24px); }
+	.ref-dialog__body { padding: 24px; }
+	.ref-dialog__title { font-size: 24px; }
+}
+
+/* --- O nás -------------------------------------------------------------- */
+.about { background: var(--stone); }
+.about__inner { display: flex; flex-wrap: wrap; gap: 64px; align-items: center; padding-top: var(--section); padding-bottom: var(--section); }
+.about__img { flex: 1 1 420px; min-width: 0; aspect-ratio: 3 / 2; object-fit: cover; border-radius: var(--radius); }
+.about__text { flex: 1 1 420px; display: flex; flex-direction: column; gap: 18px; }
+.about__text p { color: var(--text); }
+@media (max-width: 760px) {
+	.about__inner { padding: 0 0 56px; gap: 32px; }
+	.about__img { flex-basis: 100%; aspect-ratio: auto; height: 240px; border-radius: 0; }
+	.about__text { padding: 0 var(--gutter); gap: 14px; }
+	.about .h2 { font-size: 28px; line-height: 1.12; }
+}
+
+/* --- Kariéra (pruh) ----------------------------------------------------- */
+.career { background: var(--navy); color: #fff; }
+.career__inner { display: flex; flex-wrap: wrap; gap: 32px; align-items: center; justify-content: space-between; padding-top: 72px; padding-bottom: 72px; }
+.career__text { flex: 1 1 520px; display: flex; flex-direction: column; gap: 10px; }
+.career__title { margin: 0; font-weight: 800; font-size: 36px; line-height: 1.1; }
+.career__text p { color: rgba(255, 255, 255, .82); }
+@media (max-width: 760px) {
+	.career__inner { padding-top: 48px; padding-bottom: 48px; gap: 20px; }
+	.career__text { flex-basis: 100%; gap: 12px; }
+	.career__title { font-size: 26px; line-height: 1.15; }
+}
+
+/* --- Patička ------------------------------------------------------------ */
+.site-footer { background: var(--dark); color: rgba(255, 255, 255, .82); }
+.site-footer .wrap { padding-top: 64px; padding-bottom: 40px; display: flex; flex-direction: column; gap: 40px; }
+.site-footer__cols { display: flex; flex-wrap: wrap; gap: 48px; justify-content: space-between; }
+.site-footer__col { flex: 1 1 220px; display: flex; flex-direction: column; gap: 10px; }
+.site-footer__col--wide { flex-basis: 280px; gap: 14px; }
+.site-footer__brand { font-weight: 900; font-size: 28px; color: #fff; }
+.site-footer__title { font-weight: 700; color: #fff; }
+.site-footer a { color: #fff; text-decoration: none; }
+.site-footer a:hover { color: #fff; text-decoration: underline; }
+.site-footer a.icon-line { align-items: center; }
+.site-footer a.icon-line .dap-icon { margin-top: 0; }
+.site-footer__menu { display: flex; flex-direction: column; gap: 8px; }
+.site-footer__menu a { color: rgba(255, 255, 255, .82); }
+.site-footer__bottom {
+	border-top: 1px solid rgba(255, 255, 255, .15); padding-top: 24px;
+	display: flex; flex-wrap: wrap; gap: 16px; justify-content: space-between; font-size: 14px;
+}
+.site-footer__slogan { font-style: italic; }
+@media (max-width: 760px) {
+	.site-footer .wrap { padding-top: 48px; padding-bottom: 32px; gap: 24px; }
+	.site-footer__cols { gap: 24px; }
+	.site-footer__brand { font-size: 24px; }
+	.site-footer__menu { flex-direction: row; flex-wrap: wrap; gap: 8px 20px; font-size: 15px; }
+}
+
+/* --- Podstránky --------------------------------------------------------- */
+.page-head { background: var(--stone); padding: 72px 0 56px; border-bottom: 1px solid var(--line); }
+.page-head .wrap { display: flex; flex-direction: column; gap: 12px; }
+.page-head__title { margin: 0; font-weight: 800; font-size: 52px; line-height: 1.05; color: var(--navy); }
+.page-head__lead { max-width: 640px; font-size: 18px; color: var(--text); }
+.content { padding-top: 56px; padding-bottom: var(--section); }
+@media (max-width: 760px) {
+	.page-head { padding: 40px 0 32px; }
+	.page-head__title { font-size: 34px; }
+	.content { padding-top: 32px; }
+}
+
+.prose { max-width: 760px; }
+.prose > * + * { margin-top: 1em; }
+.prose h2 { font-weight: 800; font-size: 30px; line-height: 1.15; color: var(--navy); margin-top: 1.6em; }
+.prose h3 { font-weight: 800; font-size: 22px; color: var(--navy); margin-top: 1.4em; }
+.prose ul { list-style: disc; padding-left: 1.2em; }
+.prose img { border-radius: var(--radius); }
+
+.chips { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 32px; }
+.chip {
+	padding: 8px 16px; border: 1px solid var(--line-strong); border-radius: 999px;
+	font-weight: 700; font-size: 15px; color: var(--navy); text-decoration: none;
+}
+.chip:hover, .chip.is-active { background: var(--navy); border-color: var(--navy); color: #fff; }
+
+.ref-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 16px; }
+.ref-grid .ref-card { aspect-ratio: 3 / 2; height: auto; }
+.ref-grid .ref-card__overlay { padding: 24px; }
+.ref-grid .ref-card__title { font-size: 24px; }
+
+.ref-detail { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); gap: 48px; align-items: start; }
+.ref-detail__img { margin: 0; }
+.ref-detail__img img { border-radius: var(--radius); width: 100%; }
+.ref-detail__body { display: flex; flex-direction: column; gap: 24px; }
+@media (max-width: 960px) { .ref-detail { grid-template-columns: 1fr; gap: 32px; } }
+
+.facts { margin: 0; display: grid; gap: 12px; }
+.facts div { display: grid; grid-template-columns: 110px 1fr; gap: 12px; padding-bottom: 12px; border-bottom: 1px solid var(--line); }
+.facts dt { font-weight: 700; color: var(--navy); }
+.facts dd { margin: 0; color: var(--text); }
+
+.jobs { display: flex; flex-direction: column; border-top: 1px solid var(--line); max-width: 860px; }
+.job {
+	display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 4px 16px;
+	padding: 24px 0; border-bottom: 1px solid var(--line); text-decoration: none; color: var(--navy);
+}
+.job__title { font-weight: 800; font-size: 24px; }
+.job__meta { grid-row: 2; color: var(--muted); }
+.job .dap-icon { grid-row: 1 / span 2; grid-column: 2; color: var(--red); transition: transform .2s ease; }
+.job:hover .dap-icon { transform: translateX(4px); }
+.jobs__contact { margin-top: 32px; font-weight: 700; }
+
+.list-item { padding: 24px 0; border-bottom: 1px solid var(--line); }
+.list-item__title { margin: 0 0 8px; font-size: 24px; font-weight: 800; }
+.list-item__title a { text-decoration: none; }
+
+/* --- Omezený pohyb ------------------------------------------------------ */
+@media (prefers-reduced-motion: reduce) {
+	html { scroll-behavior: auto; }
+	*, *::before, *::after { transition-duration: .01ms !important; }
+}
