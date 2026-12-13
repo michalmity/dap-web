@@ -44,18 +44,28 @@
 		return;
 	}
 
-	// Kopie karet za koncem, aby vpravo nezůstalo prázdné místo. Pro čtečky a Tab neviditelné.
-	slides.forEach( function ( li ) {
+	// Kopie karet před i za originály, aby byla aktivní karta vždy uprostřed
+	// a po stranách byly vidět sousední. Kopie jsou pro čtečky a Tab neviditelné, myší se na ně klikat dá.
+	function cloneSlide( li ) {
 		var c = li.cloneNode( true );
 		c.setAttribute( 'aria-hidden', 'true' );
-		c.setAttribute( 'inert', '' );
 		c.querySelectorAll( 'a, button' ).forEach( function ( el ) { el.setAttribute( 'tabindex', '-1' ); } );
-		track.appendChild( c );
+		return c;
+	}
+	var before = document.createDocumentFragment();
+	var after = document.createDocumentFragment();
+	slides.forEach( function ( li ) {
+		before.appendChild( cloneSlide( li ) );
+		after.appendChild( cloneSlide( li ) );
 	} );
+	track.insertBefore( before, track.firstChild );
+	track.appendChild( after );
+	var all = Array.prototype.slice.call( track.children ); // 3 × n karet, originály uprostřed
 
-	var i = 0;
+	var pos = n; // pozice v `all`; originály jsou n … 2n−1
 	var paused = false;
 	var dialogOpen = false;
+	var current = function () { return ( ( pos - n ) % n + n ) % n; };
 
 	var barsWrap = section.querySelector( '[data-slider-bars]' );
 	var bars = slides.map( function ( _, k ) {
@@ -64,28 +74,48 @@
 		b.className = 'refs__bar';
 		b.setAttribute( 'aria-label', 'Fotka ' + ( k + 1 ) + ' z ' + n );
 		b.appendChild( document.createElement( 'span' ) );
-		b.addEventListener( 'click', function () { go( k - i ); } );
+		b.addEventListener( 'click', function () { go( k - current() ); } );
 		barsWrap.appendChild( b );
 		return b;
 	} );
 
-	function step() {
-		var a = track.children[ 0 ];
-		var b = track.children[ 1 ];
-		return b ? b.offsetLeft - a.offsetLeft : a.offsetWidth;
-	}
-
-	function render() {
-		track.style.transform = 'translateX(' + ( -i * step() ) + 'px)';
-		bars.forEach( function ( b, k ) {
-			b.setAttribute( 'aria-current', k === i ? 'true' : 'false' );
+	function render( instant ) {
+		var card = all[ pos ];
+		var x = viewport.clientWidth / 2 - ( card.offsetLeft + card.offsetWidth / 2 );
+		if ( instant ) {
+			track.classList.add( 'no-anim' );
+		}
+		track.style.transform = 'translateX(' + Math.round( x ) + 'px)';
+		all.forEach( function ( li, k ) {
+			li.classList.toggle( 'is-active', k === pos );
 		} );
+		bars.forEach( function ( b, k ) {
+			b.setAttribute( 'aria-current', k === current() ? 'true' : 'false' );
+		} );
+		if ( instant ) {
+			void track.offsetWidth; // vynutí vykreslení bez animace
+			track.classList.remove( 'no-anim' );
+		}
 	}
 
 	function go( d ) {
-		i = ( i + d + n ) % n;
+		if ( ! d ) {
+			return;
+		}
+		pos += d;
 		render();
 	}
+
+	// Po dojetí animace se z kopie nenápadně přeskočí na originál, takže to jde dokola.
+	track.addEventListener( 'transitionend', function ( e ) {
+		if ( e.target !== track || e.propertyName !== 'transform' ) {
+			return;
+		}
+		if ( pos < n || pos >= 2 * n ) {
+			pos = n + current();
+			render( true );
+		}
+	} );
 
 	var prev = section.querySelector( '[data-slider-prev]' );
 	var next = section.querySelector( '[data-slider-next]' );
@@ -125,9 +155,10 @@
 		}
 	} );
 	viewport.addEventListener( 'dragstart', function ( e ) { e.preventDefault(); } );
-	window.addEventListener( 'resize', render );
+	window.addEventListener( 'resize', function () { render( true ); } );
 
-	render();
+	viewport.classList.add( 'is-ready' );
+	render( true );
 
 	/* --- Detail reference v okně --------------------------------------- */
 	var dialog = section.querySelector( '.ref-dialog' );
@@ -147,6 +178,13 @@
 		}
 		if ( dragged ) {
 			e.preventDefault();
+			return;
+		}
+		var li = card.closest( '.refs__slide' );
+		var k = all.indexOf( li );
+		if ( k !== pos ) {
+			e.preventDefault();
+			go( k - pos ); // boční fotka se nejdřív posune doprostřed
 			return;
 		}
 		var r = data[ +card.getAttribute( 'data-ref-index' ) ];

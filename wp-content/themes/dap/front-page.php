@@ -24,6 +24,7 @@ $dap_foto   = DAP_URI . '/assets/img/foto/';
 			</div>
 		</div>
 	</div>
+	<a class="hero__scroll" href="#reference"><?php esc_html_e( 'Reference', 'dap' ); ?><span aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M6 13l6 6 6-6"/></svg></span></a>
 </section>
 
 <section id="reference" class="refs" aria-roledescription="<?php esc_attr_e( 'posuvník', 'dap' ); ?>" aria-label="<?php esc_attr_e( 'Reference', 'dap' ); ?>">
@@ -55,12 +56,12 @@ $dap_foto   = DAP_URI . '/assets/img/foto/';
 	</div>
 
 	<div class="wrap refs__controls">
-		<div class="refs__bars" data-slider-bars></div>
 		<div class="refs__nav">
-			<span class="refs__hint"><?php echo dap_icon( 'swipe' ); // phpcs:ignore ?><?php esc_html_e( 'Posuňte nebo klikněte na fotku', 'dap' ); ?></span>
 			<button type="button" class="round-btn" data-slider-prev aria-label="<?php esc_attr_e( 'Předchozí fotka', 'dap' ); ?>"><?php echo dap_icon( 'arrow-left' ); // phpcs:ignore ?></button>
+			<div class="refs__bars" data-slider-bars></div>
 			<button type="button" class="round-btn" data-slider-next aria-label="<?php esc_attr_e( 'Další fotka', 'dap' ); ?>"><?php echo dap_icon( 'arrow-right' ); // phpcs:ignore ?></button>
 		</div>
+		<span class="refs__hint"><?php echo dap_icon( 'swipe' ); // phpcs:ignore ?><?php esc_html_e( 'Posuňte nebo klikněte na fotku', 'dap' ); ?></span>
 	</div>
 
 	<?php // Data pro detail v okně (bez JS vede karta na stránku reference). ?>
