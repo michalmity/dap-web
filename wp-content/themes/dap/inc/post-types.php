@@ -13,6 +13,24 @@ defined( 'ABSPATH' ) || exit;
 add_action(
 	'init',
 	static function () {
+		// Taxonomie se registruje PŘED typem Reference, aby pravidlo /reference/druh/<druh>/
+		// mělo přednost před pravidlem pro přílohy /reference/<něco>/<něco>/.
+		register_taxonomy(
+			'druh_prace',
+			array( 'reference' ),
+			array(
+				'labels'            => array(
+					'name'          => __( 'Druh práce', 'dap' ),
+					'singular_name' => __( 'Druh práce', 'dap' ),
+				),
+				'hierarchical'      => true,
+				'public'            => true,
+				'show_admin_column' => true,
+				'show_in_rest'      => true,
+				'rewrite'           => array( 'slug' => 'reference/druh' ),
+			)
+		);
+
 		register_post_type(
 			'reference',
 			array(
@@ -33,22 +51,6 @@ add_action(
 				'menu_position' => 20,
 				'supports'      => array( 'title', 'editor', 'excerpt', 'thumbnail', 'page-attributes' ),
 				'show_in_rest'  => true,
-			)
-		);
-
-		register_taxonomy(
-			'druh_prace',
-			array( 'reference' ),
-			array(
-				'labels'            => array(
-					'name'          => __( 'Druh práce', 'dap' ),
-					'singular_name' => __( 'Druh práce', 'dap' ),
-				),
-				'hierarchical'      => true,
-				'public'            => true,
-				'show_admin_column' => true,
-				'show_in_rest'      => true,
-				'rewrite'           => array( 'slug' => 'reference/druh' ),
 			)
 		);
 
@@ -88,3 +90,22 @@ add_action(
 		flush_rewrite_rules();
 	}
 );
+
+/**
+ * Po změně adresní struktury v kódu jednou přegenerovat pravidla adres
+ * (jinak by bylo potřeba ručně uložit Nastavení → Trvalé odkazy).
+ */
+add_action(
+	'init',
+	static function () {
+		$version = '2';
+		if ( get_option( 'dap_rewrite_version' ) !== $version ) {
+			flush_rewrite_rules();
+			update_option( 'dap_rewrite_version', $version );
+		}
+	},
+	99
+);
+
+// Když adresa neexistuje, nehádat podobnou stránku (filtr „Asfalt“ pak skončil na inzerátu Asfaltér).
+add_filter( 'do_redirect_guess_404_permalink', '__return_false' );
