@@ -26,6 +26,12 @@ services:
     volumes:
       - wp:/var/www/html
       - ./wp-content/themes/dap:/var/www/html/wp-content/themes/dap
+    # Apache poslouchá uvnitř kontejneru i na 8080, aby se WordPress dostal sám na sebe
+    # přes http://localhost:8080 (potřebuje to export Simply Static a cron).
+    command: >
+      sh -c "grep -q '^Listen 8080' /etc/apache2/ports.conf || echo 'Listen 8080' >> /etc/apache2/ports.conf;
+      sed -i 's/<VirtualHost \*:80>/<VirtualHost *:80 *:8080>/' /etc/apache2/sites-available/000-default.conf;
+      exec docker-entrypoint.sh apache2-foreground"
 
   # Jednorázové příkazy: docker compose run --rm cli wp <příkaz>
   cli:
