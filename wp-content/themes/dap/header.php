@@ -40,7 +40,7 @@ $dap_c = dap_company();
 				)
 			);
 			?>
-			<a class="btn btn--red site-nav__contact" href="#kontakt"><?php esc_html_e( 'Kontakt', 'dap' ); ?></a>
+			<a class="btn btn--red site-nav__contact" href="<?php echo esc_url( dap_page_url( 'kontakt', '#kontakt' ) ); ?>"><?php esc_html_e( 'Kontakt', 'dap' ); ?></a>
 		</nav>
 	</div>
 </header>

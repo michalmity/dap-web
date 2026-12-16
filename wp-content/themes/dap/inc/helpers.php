@@ -115,13 +115,28 @@ function dap_reference_slides( $limit = 8 ) {
 }
 
 /**
+ * Odkaz na stránku podle jejího slugu. Když stránka neexistuje, vrátí záložní odkaz,
+ * aby na webu nebyly mrtvé odkazy.
+ *
+ * @param string $slug     Slug stránky.
+ * @param string $fallback Záložní odkaz (relativní k úvodu), např. '#kontakt'.
+ */
+function dap_page_url( $slug, $fallback = '' ) {
+	$page = get_page_by_path( $slug );
+	if ( $page && 'publish' === $page->post_status ) {
+		return get_permalink( $page );
+	}
+	return $fallback ? home_url( '/' . $fallback ) : home_url( '/' );
+}
+
+/**
  * Záložní menu, dokud v administraci není nastavené žádné.
  */
 function dap_fallback_menu() {
 	$items = array(
-		__( 'Služby', 'dap' )    => home_url( '/sluzby/' ),
+		__( 'Služby', 'dap' )    => dap_page_url( 'sluzby' ),
 		__( 'Reference', 'dap' ) => get_post_type_archive_link( 'reference' ),
-		__( 'O nás', 'dap' )     => home_url( '/#onas' ),
+		__( 'O nás', 'dap' )     => dap_page_url( 'o-nas', '#onas' ),
 		__( 'Kariéra', 'dap' )   => get_post_type_archive_link( 'volne_misto' ),
 	);
 	echo '<ul class="dap-menu">';

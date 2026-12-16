@@ -51,7 +51,20 @@ $dap_current = get_queried_object() instanceof WP_Term ? get_queried_object()->t
 		</ul>
 		<?php the_posts_pagination(); ?>
 	<?php else : ?>
-		<p><?php esc_html_e( 'Reference zatím připravujeme.', 'dap' ); ?></p>
+		<?php // Dokud v administraci nejsou žádné reference, ukážeme ukázkové (stejné jako na úvodu). ?>
+		<ul class="ref-grid">
+			<?php foreach ( dap_reference_slides() as $s ) : ?>
+				<li>
+					<span class="ref-card ref-card--<?php echo esc_attr( $s['tone'] ); ?>" tabindex="0">
+						<img src="<?php echo esc_url( $s['img'] ); ?>" alt="<?php echo esc_attr( $s['alt'] ); ?>" loading="lazy">
+						<span class="ref-card__overlay">
+							<span class="ref-card__cat"><?php echo esc_html( $s['kategorie'] ); ?></span>
+							<span class="ref-card__title"><?php echo esc_html( $s['nazev'] ); ?></span>
+						</span>
+					</span>
+				</li>
+			<?php endforeach; ?>
+		</ul>
 	<?php endif; ?>
 </div>
 <?php

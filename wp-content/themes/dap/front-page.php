@@ -19,7 +19,7 @@ $dap_foto   = DAP_URI . '/assets/img/foto/';
 			<h1 class="hero__title"><?php esc_html_e( 'Dlažby a asfalty pro pražské ulice', 'dap' ); ?></h1>
 			<p class="hero__lead"><?php esc_html_e( 'Stavíme pěší zóny, obnovujeme mozaikové chodníky a opravujeme asfaltové povrchy. Pro Technickou správu komunikací, městské části i soukromé investory.', 'dap' ); ?></p>
 			<div class="btn-row">
-				<a class="btn btn--navy" href="<?php echo esc_url( home_url( '/sluzby/' ) ); ?>"><?php esc_html_e( 'Naše služby', 'dap' ); ?><?php echo dap_icon( 'arrow-right' ); // phpcs:ignore ?></a>
+				<a class="btn btn--navy" href="<?php echo esc_url( dap_page_url( 'sluzby' ) ); ?>"><?php esc_html_e( 'Naše služby', 'dap' ); ?><?php echo dap_icon( 'arrow-right' ); // phpcs:ignore ?></a>
 				<a class="btn btn--outline" href="#reference"><?php esc_html_e( 'Reference', 'dap' ); ?></a>
 			</div>
 		</div>
@@ -91,7 +91,7 @@ $dap_foto   = DAP_URI . '/assets/img/foto/';
 			<h2 class="h2"><?php esc_html_e( 'Pražská firma, která zná každou kostku', 'dap' ); ?></h2>
 			<p><?php esc_html_e( 'DAP pracuje v Praze od roku 1992. Pro Technickou správu komunikací vedeme sdružení v rámcové dohodě na údržbu pražských komunikací.', 'dap' ); ?></p>
 			<p><?php esc_html_e( 'Máme vlastní dlaždiče a asfaltéry, takže stavbu zvládneme od přípravy po předání.', 'dap' ); ?></p>
-			<a class="link-arrow" href="<?php echo esc_url( home_url( '/o-nas/' ) ); ?>"><?php esc_html_e( 'Certifikáty a údaje o firmě', 'dap' ); ?><?php echo dap_icon( 'arrow-right' ); // phpcs:ignore ?></a>
+			<a class="link-arrow" href="<?php echo esc_url( dap_page_url( 'o-nas', '#onas' ) ); ?>"><?php esc_html_e( 'Certifikáty a údaje o firmě', 'dap' ); ?><?php echo dap_icon( 'arrow-right' ); // phpcs:ignore ?></a>
 		</div>
 	</div>
 </section>

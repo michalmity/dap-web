@@ -50,6 +50,9 @@ html {
 html::-webkit-scrollbar { display: none; } /* Chrome, Edge, Safari */
 body {
 	margin: 0;
+	min-height: 100vh;                /* patička vždy dole, i u krátkých stránek */
+	display: flex;
+	flex-direction: column;
 	background: #fff;
 	color: var(--ink);
 	font-family: var(--font);
@@ -67,6 +70,9 @@ ul { margin: 0; padding: 0; list-style: none; }
 
 .wrap { max-width: var(--wrap); margin: 0 auto; padding: 0 var(--gutter); }
 .dap-icon { flex: none; }
+
+main { flex: 1 0 auto; }
+.site-header, .site-footer { flex-shrink: 0; }
 
 .skip-link {
 	position: absolute; left: 16px; top: -100px; z-index: 100;
@@ -475,6 +481,21 @@ ul { margin: 0; padding: 0; list-style: none; }
 .list-item { padding: 24px 0; border-bottom: 1px solid var(--line); }
 .list-item__title { margin: 0 0 8px; font-size: 24px; font-weight: 800; }
 .list-item__title a { text-decoration: none; }
+
+/* --- Kontakt ------------------------------------------------------------ */
+.contact { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; }
+.contact__card {
+	display: flex; flex-direction: column; gap: 6px;
+	padding: 28px; border: 1px solid var(--line); border-radius: var(--radius);
+	color: var(--navy); text-decoration: none; transition: border-color .2s ease, box-shadow .2s ease;
+}
+.contact__card:hover { color: var(--navy); border-color: var(--navy); box-shadow: 0 8px 24px -16px rgba(18, 26, 69, .4); }
+.contact__card > .dap-icon { color: var(--red); margin-bottom: 8px; }
+.contact__label { font-size: 14px; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase; color: var(--muted); }
+.contact__value { font-size: 22px; font-weight: 800; line-height: 1.25; }
+.contact__more { display: inline-flex; align-items: center; gap: 6px; margin-top: 6px; font-weight: 700; font-size: 15px; }
+.contact__facts { max-width: 520px; margin-top: 40px; }
+.contact__text { margin-top: 40px; }
 
 /* --- Omezený pohyb ------------------------------------------------------ */
 @media (prefers-reduced-motion: reduce) {

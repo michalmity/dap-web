@@ -40,7 +40,11 @@ $dap_c = dap_company();
 						'menu_class'     => 'site-footer__menu',
 						'depth'          => 1,
 						'fallback_cb'    => static function () {
-							echo '<ul class="site-footer__menu"><li><a href="#">Certifikáty</a></li><li><a href="#">Politika IMS</a></li><li><a href="#">Zveřejnění</a></li></ul>';
+							echo '<ul class="site-footer__menu">';
+							foreach ( array( 'certifikaty' => 'Certifikáty', 'politika-ims' => 'Politika IMS', 'zverejneni' => 'Zveřejnění' ) as $slug => $label ) {
+								printf( '<li><a href="%s">%s</a></li>', esc_url( dap_page_url( $slug ) ), esc_html( $label ) );
+							}
+							echo '</ul>';
 						},
 					)
 				);

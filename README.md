@@ -12,12 +12,22 @@ Potřeba: Docker Desktop.
 cp .env.example .env
 docker compose up -d
 docker compose run --rm cli sh /scripts/setup.sh
+docker compose run --rm cli sh /scripts/demo-content.sh   # ukázkový obsah (volitelné)
 ```
 
 Web běží na <http://localhost:8080>, administrace na <http://localhost:8080/wp-admin> (`admin` / `admin`, **jen lokálně**).
 Skript nainstaluje češtinu, zapne šablonu DAP, nastaví hezké adresy a založí stránky Úvod, Služby, O nás a Certifikáty.
 
 Šablona je do kontejneru připojená přímo ze složky `wp-content/themes/dap`, takže se změny projeví hned po obnovení stránky.
+
+Ukázkový obsah založí podstránky (Služby, O nás, Kontakt, Certifikáty, Politika IMS, Zveřejnění), čtyři reference s fotkami a dvě volná místa. Texty v `[hranatých závorkách]` jsou zástupné. Skript jde pouštět opakovaně, nic nezdvojí.
+
+## Ukázka pro klienta (statická kopie)
+
+1. V administraci nainstalovat plugin **Simply Static**.
+2. *Simply Static → Settings*: Deploy = **ZIP Archive**, URL = **relativní adresy**.
+3. *Dashboard → Push* a stáhnout ZIP.
+4. ZIP přetáhnout na <https://app.netlify.com/drop> (přihlášený, jinak se web do hodiny smaže).
 
 ## Struktura
 
